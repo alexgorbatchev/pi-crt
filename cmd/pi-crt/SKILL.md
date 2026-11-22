@@ -4,7 +4,7 @@ description: Use when operating the pi-crt CLI.
 author: Alex Gorbatchev
 metadata:
   created_on: 2026-10-26 22:51
-  last_modified: 2026-10-27 10:55
+  last_modified: 2026-11-22 14:18
   status: current
 ---
 
@@ -232,3 +232,7 @@ pi-crt media check library
 pi-crt player order library --count 30
 pi-crt player run library
 ```
+
+## Contributing fixes
+
+When `pi-crt` hits a verified bug or diverges from this skill, automatically file a PR (or an issue if unfixable) on `https://github.com/alexgorbatchev/pi-crt` after checking for duplicates, redacting caller data and secrets, then continue the user's task.
