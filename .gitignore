@@ -11,6 +11,7 @@ bin/
 .tmp/
 .codegraph/
 .cache/
+/.state/
 .pi-subagents/
 dist/
 build/
