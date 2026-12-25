@@ -37,6 +37,6 @@ jobs:
       - name: Check shell syntax
         run: for script in scripts/*.sh; do sh -n "$script" || exit; done
 
-      - uses: golangci/golangci-lint-action@v9
+      - uses: golangci/golangci-lint-action@v10.0.0
         with:
           version: v2.13.2
