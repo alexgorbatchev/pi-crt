@@ -4,7 +4,7 @@ description: Use when operating the pi-crt CLI.
 author: Alex Gorbatchev
 metadata:
   created_on: 2026-10-26 22:51
-  last_modified: 2026-11-22 14:18
+  last_modified: 2026-12-25 09:55
   status: current
 ---
 
@@ -26,7 +26,8 @@ and retains URL downloads under sources/ beside MANIFEST.
 ## `pi-crt`
 
 Print root help with no command. Accept no positional arguments. All commands
-accept `--help` / `-h`. Agent help starts with an alert to read this skill.
+accept `--help` / `-h`. Agent help starts with an alert to read this skill and
+lists nested commands.
 
 | Flag | Short | Type | Default | Behavior |
 | --- | --- | --- | --- | --- |

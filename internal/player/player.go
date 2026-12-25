@@ -133,8 +133,12 @@ func Run(ctx context.Context, dir string, opts Options) error {
 	if err := proc.Start(); err != nil {
 		return fmt.Errorf("start VLC: %w", err)
 	}
-	done := make(chan error, 1)
-	go func() { done <- proc.Wait() }()
+	done := make(chan struct{})
+	var processErr error
+	go func() {
+		processErr = proc.Wait()
+		close(done)
+	}()
 	defer func() { cancel(); <-done }()
 	readyCtx, readyCancel := context.WithTimeout(ctx, 20*time.Second)
 	defer readyCancel()
@@ -143,9 +147,8 @@ func Run(ctx context.Context, dir string, opts Options) error {
 			break
 		}
 		select {
-		case err := <-done:
-			done <- err
-			return fmt.Errorf("VLC exited before HTTP startup: %v", err)
+		case <-done:
+			return fmt.Errorf("VLC exited before HTTP startup: %v", processErr)
 		default:
 		}
 		if err := wait(readyCtx, 100*time.Millisecond); err != nil {

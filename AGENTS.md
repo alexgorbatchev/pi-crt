@@ -46,7 +46,7 @@ Prepare clips on the Mac; run an offline composite-video appliance on a Pi 1 wit
 
 ## Conventions and verification
 
-- Prefer standard library mechanisms. Cobra and cobra-help-tree/v2 are the only direct Go dependencies besides pflag in interface-drift tests.
+- Prefer standard library mechanisms. Cobra and cobra-help-tree/v4 are the only direct Go dependencies besides pflag in interface-drift tests.
 - Verify CLI changes against the embedded cmd/pi-crt/SKILL.md in the same change. Include generated help/completion commands, argument semantics, flags, defaults, accepted values, environment, output, failures, and side effects. Update its last_modified field.
 - Retain byte-for-byte embedded skill tests in both modes, output error tests, help coverage, and live command-tree drift tests.
 - Runtime behavior changes require corresponding behavioral test changes. Require 90% aggregate Go statement coverage with integration tests; scripts/ is excluded. Do not test static config constants as a substitute for behavior.
