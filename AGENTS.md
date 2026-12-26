@@ -24,7 +24,7 @@ Prepare clips on the Mac; run an offline composite-video appliance on a Pi 1 wit
 
 ## Setup and constraints
 
-- Go 1.26.2+, just, golangci-lint 2.13.2. Keep downloaded dependencies in normal shared caches; use .tmp/go for task compilation scratch.
+- Go 1.26.2+, just, golangci-lint 2.16.0. Keep downloaded dependencies in normal shared caches; use .tmp/go for task compilation scratch.
 - No SD card is needed for development. Actual composite, audio, cold boot, and power-cut behavior must be measured on the Pi before claiming hardware readiness.
 - Playback history, VLC profile, and logs must remain in RAM in appliance mode. The read-only root approach supports Pi 1 memory variants without an overlay filesystem.
 - Media preparation may write files and download sources; the Pi playback path must not transcode, download, or wait for network availability.
